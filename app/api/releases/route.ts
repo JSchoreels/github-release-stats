@@ -11,9 +11,7 @@ export async function GET(request: Request) {
     const res = await fetch(
       `https://api.github.com/repos/${user}/${repo}/releases?per_page=100&page=${page}`,
       {
-        headers: {
-          Authorization: `bearer ${token}`,
-        },
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
         cache: 'no-store',
       },
     );

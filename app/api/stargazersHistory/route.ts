@@ -50,9 +50,7 @@ const getRepository = async (user: string, repo: string): Promise<repository> =>
   const token = process.env.GITHUB_API_KEY ?? '';
 
   const res = await fetch(`https://api.github.com/repos/${user}/${repo}`, {
-    headers: {
-      Authorization: `bearer ${token}`,
-    },
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
     cache: 'force-cache',
     next: { revalidate: 86400 },
   });
@@ -139,7 +137,7 @@ const getRepoStargazers = async (user: string, repo: string, page?: number) => {
   return fetch(url, {
     headers: {
       Accept: 'application/vnd.github.v3.star+json',
-      Authorization: token ? `token ${token}` : '',
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
     },
     cache: 'force-cache',
     next: { revalidate: 86400 },
